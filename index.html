@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHAVEX.DIGITAL — Formation, Affiliation & Commerce Digital</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#dashboard" class="brand" onclick="event.preventDefault()">
+        <span class="brand-badge">M</span>
+        <span>MOHAVEX.DIGITAL</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <button class="nav-btn active" data-section="dashboard">Tableau de bord</button>
+        <button class="nav-btn" data-section="academy">Académie</button>
+        <button class="nav-btn" data-section="marketplace">Marketplace</button>
+        <button class="nav-btn" data-section="affiliate">Affiliation & Niveaux</button>
+        <button class="nav-btn" data-section="wallet">Portefeuille</button>
+        <button class="nav-btn" data-section="transparency">Transparence</button>
+        <button class="nav-btn" data-section="community">Communauté</button>
+        <button class="nav-btn" data-section="admin">Espace Fondateur</button>
+      </nav>
+
+      <div class="actions-right">
+        <button id="themeToggle" class="btn btn-sm" type="button">Mode Clair</button>
+        <button id="resetDemoBtn" class="btn btn-sm" type="button" title="Réinitialiser données locales">Réinitialiser</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Mobile-First • GitHub + Cloudflare Pages • Komi Pay Ready</span>
+      <h1 style="margin-top:10px;">MOHAVEX.DIGITAL</h1>
+      <p>
+        Plateforme dédiée à la formation pratique, au commerce digital, à l'affiliation basée sur des ventes/prestations réelles et à l'entrepreneuriat — conçue pour s'enrichir étape par étape sans erreur.
+      </p>
+      <div class="hero-meta">
+        <span class="pill">Fondateur : Mohamed</span>
+        <span class="pill">Niveaux : Starter → Diamond</span>
+        <span class="pill">Paiements : Komi Pay</span>
+        <a id="whatsappSupportLink" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">
+          Assistance WhatsApp (77718273)
+        </a>
+      </div>
+    </section>
+
+    <!-- 1. TABLEAU DE BORD -->
+    <section id="dashboard" class="section active">
+      <div class="section-header">
+        <h2>Tableau de bord Membre</h2>
+        <span class="muted">Progression transparente liée à vos actions et ventes réelles</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="muted">Solde disponible</span>
+          <div id="kpiBalance" class="kpi-value">0 FCFA</div>
+          <span class="muted">Commissions confirmées</span>
+        </div>
+        <div class="card">
+          <span class="muted">Niveau actuel</span>
+          <div id="kpiLevel" class="kpi-value">Starter</div>
+          <span id="kpiLevelSub" class="muted">0 pts</span>
+        </div>
+        <div class="card">
+          <span class="muted">Ventes éligibles</span>
+          <div id="kpiSales" class="kpi-value">0</div>
+          <span class="muted">Ventes / prestations validées</span>
+        </div>
+        <div class="card">
+          <span class="muted">Clics / visites lien</span>
+          <div id="kpiReferrals" class="kpi-value">0</div>
+          <span class="muted">Suivi d'affiliation</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 id="currentLevelTitle">Niveau actuel : Starter</h3>
+        <p id="levelBonusText" class="muted">Taux bonus niveau sur ventes/services éligibles : +10%</p>
+        <div class="progress-bar"><div id="levelProgressBar" class="progress-fill" style="width:10%;"></div></div>
+        <p class="muted">
+          Règle qualité : la progression et les commissions reposent sur l'apprentissage, la contribution et les ventes/services réels — jamais sur le recrutement seul.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. ACADÉMIE NUMÉRIQUE -->
+    <section id="academy" class="section">
+      <div class="section-header">
+        <h2>Académie Numérique</h2>
+        <select id="courseFilter" class="btn btn-sm">
+          <option value="ALL">Toutes les thématiques</option>
+          <option value="Marketing Digital">Marketing Digital</option>
+          <option value="IA">IA</option>
+          <option value="Création Web">Création Web</option>
+          <option value="Entrepreneuriat">Entrepreneuriat</option>
+        </select>
+      </div>
+      <div id="coursesList" class="grid-2"></div>
+    </section>
+
+    <!-- 3. MARKETPLACE -->
+    <section id="marketplace" class="section">
+      <div class="section-header">
+        <h2>Marketplace — Produits numériques & Services</h2>
+        <span class="muted">Paiements structurés avec Komi Pay</span>
+      </div>
+      <div id="productsList" class="grid-3"></div>
+    </section>
+
+    <!-- 4. AFFILIATION & NIVEAUX -->
+    <section id="affiliate" class="section">
+      <div class="section-header">
+        <h2>Programme d'Affiliation & Système de Niveaux</h2>
+        <span class="muted">Starter • Bronze • Silver • Gold • Diamond</span>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Votre lien personnel de recommandation</h3>
+        <p class="muted" style="margin-bottom:10px;">Partagez votre lien pour suivre les visites et attributions sur ventes/offres éligibles.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="affiliateLinkInput" type="text" readonly style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
+          <button id="copyRefBtn" class="btn btn-primary" type="button">Copier le lien</button>
+        </div>
+      </div>
+
+      <div id="levelsList" class="grid-3"></div>
+    </section>
+
+    <!-- 5. PORTEFEUILLE & RETRAITS -->
+    <section id="wallet" class="section">
+      <div class="section-header">
+        <h2>Portefeuille & Demandes de Retrait</h2>
+        <span class="muted">Historique des opérations et suivi des demandes</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h3>Demander un retrait</h3>
+          <form id="withdrawForm">
+            <div class="field">
+              <label for="withdrawAmount">Montant (FCFA)</label>
+              <input id="withdrawAmount" type="number" min="500" step="100" placeholder="Ex. 5000" required />
+            </div>
+            <div class="field">
+              <label for="withdrawMethod">Moyen de réception / Mobile Money</label>
+              <select id="withdrawMethod">
+                <option value="Komi Pay / Mobile Money">Komi Pay / Mobile Money</option>
+                <option value="Wave">Wave</option>
+                <option value="Airtel Money">Airtel Money</option>
+                <option value="MyNITA / Amana">MyNITA / Amana</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Suivi des retraits</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Méthode</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawalsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Historique détaillé du portefeuille</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Libellé</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ESPACE DE TRANSPARENCE -->
+    <section id="transparency" class="section">
+      <div class="section-header">
+        <h2>Espace de Transparence</h2>
+        <span class="muted">Uniquement des opérations enregistrées et témoignages approuvés — zéro chiffre fictif</span>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:10px;">Journal des opérations enregistrées</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Référence</th>
+                <th>Date</th>
+                <th>Canal</th>
+                <th>Montant</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="transparencyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>Témoignages publiés avec autorisation</h3>
+      </div>
+      <div id="testimonialsList" class="grid-3"></div>
+    </section>
+
+    <!-- 7. COMMUNAUTÉ & ÉVÉNEMENTS -->
+    <section id="community" class="section">
+      <div class="section-header">
+        <h2>Communauté, Annonces & Lives</h2>
+        <span class="muted">Échanges, webinaires et sessions questions-réponses</span>
+      </div>
+      <div id="announcementsList" class="grid-2"></div>
+    </section>
+
+    <!-- 8. ESPACE FONDATEUR / ADMINISTRATION -->
+    <section id="admin" class="section">
+      <div class="section-header">
+        <h2>Espace Fondateur / Administration</h2>
+        <span class="muted">Pilotage, annonces, contrôle des paiements et retraits</span>
+      </div>
+
+      <div id="adminStats" class="grid-3" style="margin-bottom:16px;"></div>
+
+      <div class="card">
+        <h3>Publier une annonce communautaire</h3>
+        <form id="announcementForm">
+          <div class="field">
+            <label for="annTitle">Titre de l'annonce</label>
+            <input id="annTitle" type="text" placeholder="Ex. Ouverture nouvelle cohorte" required />
+          </div>
+          <div class="field">
+            <label for="annContent">Message</label>
+            <textarea id="annContent" rows="3" placeholder="Détails de l'annonce ou événement..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Publier l'annonce</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <span><strong>MOHAVEX.DIGITAL</strong> — Formation, Affiliation & Commerce Digital</span>
+      <span>Déploiement GitHub + Cloudflare Pages • Support WhatsApp : 77718273</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/store.js"></script>
+  <script src="./assets/js/komipay.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

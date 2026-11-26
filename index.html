@@ -1,277 +1,424 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOHAVEX.DIGITAL — Formation, Affiliation & Commerce Digital</title>
-  <meta name="theme-color" content="#2563eb" />
-  <link rel="manifest" href="./manifest.json" />
+  <title>MOHAVEX.DIGITAL — Réseau Digital, Formation & Affiliation</title>
   <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#dashboard" class="brand" onclick="event.preventDefault()">
-        <span class="brand-badge">M</span>
-        <span>MOHAVEX.DIGITAL</span>
-      </a>
 
-      <nav class="nav-links" aria-label="Navigation principale">
-        <button class="nav-btn active" data-section="dashboard">Tableau de bord</button>
-        <button class="nav-btn" data-section="academy">Académie</button>
-        <button class="nav-btn" data-section="marketplace">Marketplace</button>
-        <button class="nav-btn" data-section="affiliate">Affiliation & Niveaux</button>
-        <button class="nav-btn" data-section="wallet">Portefeuille</button>
-        <button class="nav-btn" data-section="transparency">Transparence</button>
-        <button class="nav-btn" data-section="community">Communauté</button>
-        <button class="nav-btn" data-section="admin">Espace Fondateur</button>
-      </nav>
+  <!-- ÉCRAN 1 : ONBOARDING (BIENVENUE) -->
+  <div id="onboardingView" class="auth-wrapper">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;">
+        <div class="brand-logo">M</div>
+        <div>
+          <strong style="display:block;font-size:1rem;">MOHAVEX.DIGITAL</strong>
+          <span class="muted" style="font-size:0.75rem;letter-spacing:1.2px;">DIGITAL NETWORK</span>
+        </div>
+      </div>
 
-      <div class="actions-right">
-        <button id="themeToggle" class="btn btn-sm" type="button">Mode Clair</button>
-        <button id="resetDemoBtn" class="btn btn-sm" type="button" title="Réinitialiser données locales">Réinitialiser</button>
+      <div id="onboardingSlides"></div>
+
+      <div class="dots" id="onboardingDots"></div>
+
+      <div id="onboardingControls" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;">
+        <button id="skipOnboardingBtn" type="button" class="btn" style="border:none;background:transparent;color:var(--muted);">Ignorer</button>
+        <button id="nextOnboardingBtn" type="button" class="btn btn-primary" style="min-width:130px;">Suivant</button>
+      </div>
+
+      <div id="onboardingFinalBtns" class="hidden" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+        <button id="goLoginBtn" type="button" class="btn btn-primary btn-block">Se connecter</button>
+        <button id="goRegisterBtn" type="button" class="btn btn-block">Créer un compte</button>
+      </div>
+
+      <p class="muted" style="text-align:center;font-size:0.76rem;margin-top:18px;">
+        © 2026 MOHAVEX.DIGITAL • Fondateur : Mohamed
+      </p>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 2 : CONNEXION / INSCRIPTION -->
+  <div id="authView" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:18px;">
+        <div class="brand-logo" style="width:48px;height:48px;font-size:1.3rem;margin:0 auto 10px;">M</div>
+        <h2 id="authTitle">Connexion</h2>
+        <p id="authSubtitle" class="muted">Connectez-vous à votre espace MOHAVEX.DIGITAL</p>
+      </div>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="authEmail">Email ou numéro de téléphone</label>
+          <input id="authEmail" type="text" placeholder="Ex: mohamed@gmail.com ou +22777718273" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Mot de passe</label>
+          <input id="authPassword" type="password" placeholder="Votre mot de passe" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Se connecter</button>
+      </form>
+
+      <div style="text-align:center;margin-top:16px;">
+        <button id="toggleAuthModeBtn" type="button" class="btn btn-sm" style="border:none;background:transparent;color:var(--primary);">
+          Vous n'avez pas de compte ? S'inscrire
+        </button>
+        <br />
+        <button id="quickDemoBtn" type="button" class="btn btn-sm" style="margin-top:8px;">
+          Accès direct Démo (Membre)
+        </button>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <section class="hero">
-      <span class="pill">Mobile-First • GitHub + Cloudflare Pages • Komi Pay Ready</span>
-      <h1 style="margin-top:10px;">MOHAVEX.DIGITAL</h1>
-      <p>
-        Plateforme dédiée à la formation pratique, au commerce digital, à l'affiliation basée sur des ventes/prestations réelles et à l'entrepreneuriat — conçue pour s'enrichir étape par étape sans erreur.
-      </p>
-      <div class="hero-meta">
-        <span class="pill">Fondateur : Mohamed</span>
-        <span class="pill">Niveaux : Starter → Diamond</span>
-        <span class="pill">Paiements : Komi Pay</span>
-        <a id="whatsappSupportLink" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">
-          Assistance WhatsApp (77718273)
+  <!-- ÉCRAN 3 : COMPLÈTE TON PROFIL -->
+  <div id="profileSetupView" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;">
+        <div class="brand-logo">M</div>
+        <div>
+          <strong style="display:block;font-size:0.95rem;">MOHAVEX DIGITAL</strong>
+          <span class="muted" style="font-size:0.72rem;letter-spacing:1.2px;">NETWORK</span>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-bottom:18px;">
+        <span class="badge" style="margin-bottom:8px;">FINALISER LE COMPTE</span>
+        <h2>Complète ton profil</h2>
+        <p class="muted">Renseigne ces informations pour activer ton espace membre.</p>
+      </div>
+
+      <form id="profileSetupForm">
+        <div class="field">
+          <label for="setupFullName">Nom complet</label>
+          <input id="setupFullName" type="text" placeholder="Votre nom complet" required />
+        </div>
+        <div class="field">
+          <label for="setupPhone">Téléphone</label>
+          <input id="setupPhone" type="tel" placeholder="Ex. +227 77 71 82 73" required />
+        </div>
+        <div class="field">
+          <label for="setupCountry">Pays</label>
+          <select id="setupCountry">
+            <option value="Niger">Niger</option>
+            <option value="Cameroun">Cameroun</option>
+            <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+            <option value="Sénégal">Sénégal</option>
+            <option value="Mali">Mali</option>
+            <option value="Burkina Faso">Burkina Faso</option>
+            <option value="Bénin">Bénin</option>
+            <option value="Togo">Togo</option>
+            <option value="Autre">Autre pays</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enregistrer mon profil</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 4 : APPLICATION PRINCIPALE -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button id="openDrawerBtn" class="icon-btn" type="button" aria-label="Menu">☰</button>
+
+        <a href="#accueil" class="brand-center" onclick="window.MOHAVEX_APP.go('accueil'); return false;">
+          <span class="brand-logo">M</span>
+          <span>MOHAVEX</span>
         </a>
-      </div>
-    </section>
 
-    <!-- 1. TABLEAU DE BORD -->
-    <section id="dashboard" class="section active">
-      <div class="section-header">
-        <h2>Tableau de bord Membre</h2>
-        <span class="muted">Progression transparente liée à vos actions et ventes réelles</span>
+        <div class="topbar-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="Changer thème">🌓</button>
+          <button class="icon-btn" type="button" onclick="window.MOHAVEX_APP.go('profil')" title="Mon profil">👤</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENU LATÉRAL ("TOUS LES SERVICES") -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="sideDrawer" class="drawer" aria-label="Tous les services">
+      <div class="drawer-header">
+        <div>
+          <strong style="display:block;font-size:1.05rem;">Tous les services</strong>
+          <span class="muted" style="font-size:0.78rem;">Naviguez où vous voulez</span>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" type="button">✕</button>
       </div>
 
-      <div class="grid-4">
+      <div class="drawer-body">
+        <button class="drawer-item active" data-section="accueil">
+          <span class="drawer-icon">🏠</span><span>Accueil</span>
+        </button>
+
+        <div class="drawer-group-title">GAGNER</div>
+        <button class="drawer-item" data-section="classement">
+          <span class="drawer-icon">🏆</span><span>Classement & Niveaux</span>
+        </button>
+        <button class="drawer-item" data-section="formations">
+          <span class="drawer-icon">📖</span><span>Formations</span>
+        </button>
+        <button class="drawer-item" data-section="filleuls">
+          <span class="drawer-icon">👥</span><span>Mes filleuls & Lien</span>
+        </button>
+        <button class="drawer-item" data-section="partenaire">
+          <span class="drawer-icon">🤝</span><span>Espace partenaire</span>
+        </button>
+
+        <div class="drawer-group-title">BOUTIQUE</div>
+        <button class="drawer-item" data-section="shop">
+          <span class="drawer-icon">🏪</span><span>MOHAVEX Shop</span>
+        </button>
+
+        <div class="drawer-group-title">COMMUNAUTÉ</div>
+        <button class="drawer-item" data-section="communaute">
+          <span class="drawer-icon">📢</span><span>Annonces & Témoignages</span>
+        </button>
+        <button class="drawer-item" data-section="messages">
+          <span class="drawer-icon">💬</span><span>Assistance WhatsApp</span>
+        </button>
+
+        <div class="drawer-group-title">COMPTE</div>
+        <button class="drawer-item" data-section="portefeuille">
+          <span class="drawer-icon">💳</span><span>Portefeuille</span>
+        </button>
+        <button class="drawer-item" data-section="abonnement">
+          <span class="drawer-icon">🎫</span><span>Abonnement (Packs)</span>
+        </button>
+        <button class="drawer-item" data-section="profil">
+          <span class="drawer-icon">👤</span><span>Mon profil</span>
+        </button>
+        <button class="drawer-item" data-section="admin">
+          <span class="drawer-icon">⚙️</span><span>Espace Fondateur</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="container">
+      <!-- 1. ACCUEIL -->
+      <section id="accueil" class="section active">
+        <div class="card" style="background:linear-gradient(135deg, #1d4ed8, #0284c7);color:#fff;border:none;">
+          <span style="font-size:0.78rem;opacity:0.9;">Bienvenue, <strong id="welcomeUserName">Membre</strong></span>
+          <h2 style="margin:4px 0 6px;">Tableau de bord MOHAVEX</h2>
+          <p style="font-size:0.88rem;opacity:0.92;margin-bottom:14px;">
+            Pack actif : <strong id="activePackBadge">Aucun (Découverte)</strong> • Niveau : <strong id="headerLevelBadge">Starter</strong>
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" style="background:#fff;color:#1d4ed8;border:none;" onclick="window.MOHAVEX_APP.go('abonnement')">
+              Choisir un Pack
+            </button>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;border:none;" onclick="window.MOHAVEX_APP.go('formations')">
+              Voir les Formations
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="muted">Solde disponible</span>
+            <div id="kpiBalance" class="kpi-value">0 FCFA</div>
+            <button class="btn btn-sm" style="margin-top:6px;" onclick="window.MOHAVEX_APP.go('portefeuille')">Gérer mon portefeuille</button>
+          </div>
+          <div class="card">
+            <span class="muted">Ventes & Commissions validées</span>
+            <div id="kpiSales" class="kpi-value">0</div>
+            <span class="muted">Clics lien : <strong id="kpiReferrals">0</strong></span>
+          </div>
+        </div>
+
         <div class="card">
-          <span class="muted">Solde disponible</span>
-          <div id="kpiBalance" class="kpi-value">0 FCFA</div>
-          <span class="muted">Commissions confirmées</span>
+          <h3 id="currentLevelTitle">Niveau actuel : Starter</h3>
+          <p id="levelBonusText" class="muted">Bonus sur ventes/services éligibles : +10%</p>
+          <div class="progress-bar"><div id="levelProgressBar" class="progress-fill" style="width:15%"></div></div>
+          <p class="muted" style="font-size:0.82rem;">
+            Évolution basée sur la formation, la contribution et les ventes réelles.
+          </p>
         </div>
+      </section>
+
+      <!-- 2. ABONNEMENT (PACKS) -->
+      <section id="abonnement" class="section">
+        <h2 style="margin-bottom:4px;">Abonnement</h2>
+        <p class="muted" style="margin-bottom:14px;">Choisissez votre pack à vie avec paiement sécurisé via Komi Pay (FCFA).</p>
+
+        <div id="packsList"></div>
+
+        <h3 style="margin:20px 0 10px;">Options pour les membres</h3>
+        <div id="memberOptionsList"></div>
+      </section>
+
+      <!-- 3. FORMATIONS -->
+      <section id="formations" class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+          <div>
+            <h2>Formations 100% pratiques</h2>
+            <p class="muted">Validez vos chapitres pour gagner des points</p>
+          </div>
+          <select id="courseFilter" style="padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+            <option value="ALL">Toutes catégories</option>
+            <option value="Marketing Digital">Marketing Digital</option>
+            <option value="IA">IA</option>
+            <option value="Création Web">Création Web</option>
+            <option value="Entrepreneuriat">Entrepreneuriat</option>
+          </select>
+        </div>
+        <div id="coursesList" class="grid-2"></div>
+      </section>
+
+      <!-- 4. MOHAVEX SHOP (MARKETPLACE) -->
+      <section id="shop" class="section">
+        <h2 style="margin-bottom:4px;">MOHAVEX Shop</h2>
+        <p class="muted" style="margin-bottom:14px;">Produits digitaux et prestations avec commissions sur ventes réelles</p>
+        <div id="productsList" class="grid-2"></div>
+      </section>
+
+      <!-- 5. MES FILLEULS & LIEN -->
+      <section id="filleuls" class="section">
+        <h2 style="margin-bottom:4px;">Mes filleuls & Affiliation</h2>
+        <p class="muted" style="margin-bottom:14px;">Partagez votre lien personnel et suivez vos performances</p>
         <div class="card">
-          <span class="muted">Niveau actuel</span>
-          <div id="kpiLevel" class="kpi-value">Starter</div>
-          <span id="kpiLevelSub" class="muted">0 pts</span>
+          <h3>Votre lien d'invitation</h3>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <input id="affiliateLinkInput" type="text" readonly style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
+            <button id="copyRefBtn" type="button" class="btn btn-primary btn-sm">Copier</button>
+          </div>
         </div>
+      </section>
+
+      <!-- 6. CLASSEMENT & NIVEAUX -->
+      <section id="classement" class="section">
+        <h2 style="margin-bottom:4px;">Classement & Niveaux</h2>
+        <p class="muted" style="margin-bottom:14px;">Progression de Starter à Diamond</p>
+        <div id="levelsList" class="grid-2"></div>
+      </section>
+
+      <!-- 7. ESPACE PARTENAIRE -->
+      <section id="partenaire" class="section">
+        <h2 style="margin-bottom:4px;">Espace Partenaire & Publicité</h2>
+        <p class="muted" style="margin-bottom:14px;">Lancez une campagne ou proposez vos services digitaux</p>
         <div class="card">
-          <span class="muted">Ventes éligibles</span>
-          <div id="kpiSales" class="kpi-value">0</div>
-          <span class="muted">Ventes / prestations validées</span>
+          <h3>Annonceurs & Partenaires</h3>
+          <p class="muted" style="margin:8px 0 14px;">
+            Diffusez vos offres auprès de la communauté MOHAVEX.DIGITAL ou devenez vendeur agréé sur MOHAVEX Shop.
+          </p>
+          <a class="btn btn-primary btn-sm" href="https://wa.me/77718273?text=Bonjour%20MOHAVEX.DIGITAL,%20je%20souhaite%20lancer%20une%20campagne%20partenaire." target="_blank" rel="noopener">
+            Contacter l'équipe (WhatsApp)
+          </a>
         </div>
-        <div class="card">
-          <span class="muted">Clics / visites lien</span>
-          <div id="kpiReferrals" class="kpi-value">0</div>
-          <span class="muted">Suivi d'affiliation</span>
-        </div>
-      </div>
+      </section>
 
-      <div class="card" style="margin-top:16px;">
-        <h3 id="currentLevelTitle">Niveau actuel : Starter</h3>
-        <p id="levelBonusText" class="muted">Taux bonus niveau sur ventes/services éligibles : +10%</p>
-        <div class="progress-bar"><div id="levelProgressBar" class="progress-fill" style="width:10%;"></div></div>
-        <p class="muted">
-          Règle qualité : la progression et les commissions reposent sur l'apprentissage, la contribution et les ventes/services réels — jamais sur le recrutement seul.
-        </p>
-      </div>
-    </section>
+      <!-- 8. PORTEFEUILLE -->
+      <section id="portefeuille" class="section">
+        <h2 style="margin-bottom:4px;">Portefeuille</h2>
+        <p class="muted" style="margin-bottom:14px;">Vos gains, transactions Komi Pay et demandes de retrait</p>
 
-    <!-- 2. ACADÉMIE NUMÉRIQUE -->
-    <section id="academy" class="section">
-      <div class="section-header">
-        <h2>Académie Numérique</h2>
-        <select id="courseFilter" class="btn btn-sm">
-          <option value="ALL">Toutes les thématiques</option>
-          <option value="Marketing Digital">Marketing Digital</option>
-          <option value="IA">IA</option>
-          <option value="Création Web">Création Web</option>
-          <option value="Entrepreneuriat">Entrepreneuriat</option>
-        </select>
-      </div>
-      <div id="coursesList" class="grid-2"></div>
-    </section>
-
-    <!-- 3. MARKETPLACE -->
-    <section id="marketplace" class="section">
-      <div class="section-header">
-        <h2>Marketplace — Produits numériques & Services</h2>
-        <span class="muted">Paiements structurés avec Komi Pay</span>
-      </div>
-      <div id="productsList" class="grid-3"></div>
-    </section>
-
-    <!-- 4. AFFILIATION & NIVEAUX -->
-    <section id="affiliate" class="section">
-      <div class="section-header">
-        <h2>Programme d'Affiliation & Système de Niveaux</h2>
-        <span class="muted">Starter • Bronze • Silver • Gold • Diamond</span>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <h3>Votre lien personnel de recommandation</h3>
-        <p class="muted" style="margin-bottom:10px;">Partagez votre lien pour suivre les visites et attributions sur ventes/offres éligibles.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="affiliateLinkInput" type="text" readonly style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);" />
-          <button id="copyRefBtn" class="btn btn-primary" type="button">Copier le lien</button>
-        </div>
-      </div>
-
-      <div id="levelsList" class="grid-3"></div>
-    </section>
-
-    <!-- 5. PORTEFEUILLE & RETRAITS -->
-    <section id="wallet" class="section">
-      <div class="section-header">
-        <h2>Portefeuille & Demandes de Retrait</h2>
-        <span class="muted">Historique des opérations et suivi des demandes</span>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:16px;">
         <div class="card">
           <h3>Demander un retrait</h3>
-          <form id="withdrawForm">
+          <form id="withdrawForm" style="margin-top:10px;">
             <div class="field">
               <label for="withdrawAmount">Montant (FCFA)</label>
-              <input id="withdrawAmount" type="number" min="500" step="100" placeholder="Ex. 5000" required />
+              <input id="withdrawAmount" type="number" min="500" placeholder="Ex: 5000" required />
             </div>
             <div class="field">
-              <label for="withdrawMethod">Moyen de réception / Mobile Money</label>
+              <label for="withdrawMethod">Moyen de paiement</label>
               <select id="withdrawMethod">
                 <option value="Komi Pay / Mobile Money">Komi Pay / Mobile Money</option>
-                <option value="Wave">Wave</option>
-                <option value="Airtel Money">Airtel Money</option>
-                <option value="MyNITA / Amana">MyNITA / Amana</option>
+                <option value="MyNITA / Amana / Wave">MyNITA / Amana / Wave</option>
+                <option value="Airtel Money / Moov">Airtel Money / Moov</option>
               </select>
             </div>
-            <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+            <button type="submit" class="btn btn-primary btn-block">Valider le retrait</button>
           </form>
         </div>
 
         <div class="card">
-          <h3>Suivi des retraits</h3>
-          <div class="table-wrap">
+          <h3>Historique des opérations</h3>
+          <div class="table-wrap" style="margin-top:10px;">
             <table>
               <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Date</th>
-                  <th>Méthode</th>
-                  <th>Montant</th>
-                  <th>Statut</th>
-                </tr>
+                <tr><th>Date</th><th>Libellé</th><th>Montant</th><th>Statut</th></tr>
+              </thead>
+              <tbody id="transactionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. COMMUNAUTÉ -->
+      <section id="communaute" class="section">
+        <h2 style="margin-bottom:4px;">Communauté MOHAVEX</h2>
+        <p class="muted" style="margin-bottom:14px;">Actualités officielles et avis des membres</p>
+        <div id="announcementsList"></div>
+        <h3 style="margin:16px 0 8px;">Témoignages</h3>
+        <div id="testimonialsList"></div>
+      </section>
+
+      <!-- 10. ASSISTANCE WHATSAPP -->
+      <section id="messages" class="section">
+        <div class="card">
+          <h2>Assistance & Support</h2>
+          <p class="muted" style="margin:8px 0 14px;">
+            Besoin d'aide pour activer votre pack ou configurer votre compte ? Écrivez-nous directement sur WhatsApp.
+          </p>
+          <a id="whatsappSupportLink" class="btn btn-primary btn-block" target="_blank" rel="noopener">
+            Ouvrir WhatsApp (77718273)
+          </a>
+        </div>
+      </section>
+
+      <!-- 11. MON PROFIL -->
+      <section id="profil" class="section">
+        <div class="card">
+          <h2>Mon Profil</h2>
+          <p class="muted" style="margin-bottom:14px;">Informations enregistrées sur votre compte</p>
+          <p><strong>Nom :</strong> <span id="profName">-</span></p>
+          <p><strong>Email / ID :</strong> <span id="profEmail">-</span></p>
+          <p><strong>Téléphone :</strong> <span id="profPhone">-</span></p>
+          <p><strong>Pays :</strong> <span id="profCountry">-</span></p>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="logoutBtn" type="button" class="btn btn-sm">Déconnexion</button>
+            <button id="resetDemoBtn" type="button" class="btn btn-sm">Réinitialiser données</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. ADMIN FONDATEUR -->
+      <section id="admin" class="section">
+        <h2 style="margin-bottom:4px;">Espace Fondateur (Mohamed)</h2>
+        <p class="muted" style="margin-bottom:14px;">Gestion des annonces, suivi Komi Pay et retraits</p>
+        <div id="adminStats" class="grid-2"></div>
+
+        <div class="card">
+          <h3>Publier une annonce</h3>
+          <form id="announcementForm" style="margin-top:10px;">
+            <div class="field">
+              <label for="annTitle">Titre</label>
+              <input id="annTitle" type="text" placeholder="Titre de l'annonce" required />
+            </div>
+            <div class="field">
+              <label for="annContent">Message</label>
+              <textarea id="annContent" rows="3" placeholder="Contenu..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Publier</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Demandes de retrait</h3>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Date</th><th>Moyen</th><th>Montant</th><th>Statut</th></tr>
               </thead>
               <tbody id="withdrawalsTableBody"></tbody>
             </table>
           </div>
         </div>
-      </div>
+      </section>
+    </main>
 
-      <div class="card">
-        <h3 style="margin-bottom:10px;">Historique détaillé du portefeuille</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Libellé</th>
-                <th>Type</th>
-                <th>Montant</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="transactionsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ESPACE DE TRANSPARENCE -->
-    <section id="transparency" class="section">
-      <div class="section-header">
-        <h2>Espace de Transparence</h2>
-        <span class="muted">Uniquement des opérations enregistrées et témoignages approuvés — zéro chiffre fictif</span>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <h3 style="margin-bottom:10px;">Journal des opérations enregistrées</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Référence</th>
-                <th>Date</th>
-                <th>Canal</th>
-                <th>Montant</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="transparencyTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="section-header">
-        <h3>Témoignages publiés avec autorisation</h3>
-      </div>
-      <div id="testimonialsList" class="grid-3"></div>
-    </section>
-
-    <!-- 7. COMMUNAUTÉ & ÉVÉNEMENTS -->
-    <section id="community" class="section">
-      <div class="section-header">
-        <h2>Communauté, Annonces & Lives</h2>
-        <span class="muted">Échanges, webinaires et sessions questions-réponses</span>
-      </div>
-      <div id="announcementsList" class="grid-2"></div>
-    </section>
-
-    <!-- 8. ESPACE FONDATEUR / ADMINISTRATION -->
-    <section id="admin" class="section">
-      <div class="section-header">
-        <h2>Espace Fondateur / Administration</h2>
-        <span class="muted">Pilotage, annonces, contrôle des paiements et retraits</span>
-      </div>
-
-      <div id="adminStats" class="grid-3" style="margin-bottom:16px;"></div>
-
-      <div class="card">
-        <h3>Publier une annonce communautaire</h3>
-        <form id="announcementForm">
-          <div class="field">
-            <label for="annTitle">Titre de l'annonce</label>
-            <input id="annTitle" type="text" placeholder="Ex. Ouverture nouvelle cohorte" required />
-          </div>
-          <div class="field">
-            <label for="annContent">Message</label>
-            <textarea id="annContent" rows="3" placeholder="Détails de l'annonce ou événement..." required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Publier l'annonce</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
-      <span><strong>MOHAVEX.DIGITAL</strong> — Formation, Affiliation & Commerce Digital</span>
-      <span>Déploiement GitHub + Cloudflare Pages • Support WhatsApp : 77718273</span>
-    </div>
-  </footer>
+    <a class="fab-help" href="https://wa.me/77718273" target="_blank" rel="noopener" title="Aide WhatsApp">?</a>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -280,4 +427,5 @@
   <script src="./assets/js/komipay.js"></script>
   <script src="./assets/js/app.js"></script>
 </body>
-</html>
+  </html>
+  
